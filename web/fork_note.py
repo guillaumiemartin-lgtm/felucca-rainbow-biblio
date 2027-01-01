@@ -16,7 +16,7 @@ WORDS = {
         "how": "Hold <b>SAVE</b> for 2 seconds to go to Biblio, and again to come back. To delete a song there, choose its book with <b>OCT-</b> or <b>OCT+</b> and hold <b>REC</b> for 2 seconds.",
         "warn": "The songs take the place of project 4 in the full Felucca. This version is unofficial and still new: please send its "
                 'bugs <a href="https://github.com/@REPO@">to us</a>, not to Josh.',
-        "alt1": "A song put away in a red book", "alt2": "Four songs playing as a train",
+        "film": "How the song library works, a minute and a half with captions", "alt1": "A song put away in a red book", "alt2": "Four songs playing as a train",
     },
     "fr": {
         "title": "Ceci est un fork de Rainbow mode",
@@ -28,7 +28,7 @@ WORDS = {
         "how": "Maintiens <b>SAVE</b> 2 secondes pour aller voir Biblio, et pareil pour revenir. Pour supprimer une chanson, choisis son livre avec <b>OCT-</b> ou <b>OCT+</b>, puis maintiens <b>REC</b> 2 secondes.",
         "warn": "Les chansons prennent la place du projet 4 du Felucca complet. Cette version est non officielle et toute neuve : "
                 'en cas de souci, écrivez-<a href="https://github.com/@REPO@">nous</a>, pas à Josh.',
-        "alt1": "Une chanson rangée dans un livre rouge", "alt2": "Quatre chansons jouées en petit train",
+        "film": "Comment marche la bibliothèque, une minute et demie, sous-titres en anglais", "alt1": "Une chanson rangée dans un livre rouge", "alt2": "Quatre chansons jouées en petit train",
     },
 }
 
@@ -45,6 +45,8 @@ STYLE = """<style>
   .fork li img { display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto 10px; border-radius: 10px; image-rendering: pixelated; }
   .fork li b { display: block; color: var(--ink); line-height: 1.25; }
   .fork li p { font-size: .95rem; line-height: 1.4; }
+  .fork video { display: block; width: 100%; max-width: none; max-height: none; margin: 0; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: var(--bg); }
+  .fork video + .small { margin: 6px 0 14px; }
   .fork .small { margin-top: 10px; font-size: .9rem; color: var(--dim); }
   .fork.slim { max-width: 640px; }
   .fork.slim h2 { font-size: 1.25rem; }
@@ -67,6 +69,9 @@ def note(lang, full, up):
     def text(key):                                               # (the installer: short, so its button stays near)
         return f"<p>{w[key]}</p>" if full else ""
 
+    film = f"""
+  <video controls playsinline preload="none" poster="{up}biblio/poster.png" aria-label="{w['film']}"><source src="{up}biblio/biblio.mp4" type="video/mp4"></video>
+  <p class="small">{w['film']}</p>""" if full else ""
     return f"""{STYLE}<aside class="fork{"" if full else " slim"}" lang="{code}" aria-label="{w['title']}"><div>
   <h2>{w['title']}</h2>
   <p>{w['credit']}</p>
@@ -74,7 +79,7 @@ def note(lang, full, up):
   <ul>
     <li>{pic('saved', w['alt1'])}<b>{w['one']}</b>{text('one_p')}</li>
     <li>{pic('train', w['alt2'])}<b>{w['two']}</b>{text('two_p')}</li>
-  </ul>
+  </ul>{film}
   <p>{w['how']}</p>
   <p class="small">{w['warn']}</p>
 </div></aside>

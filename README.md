@@ -4,6 +4,10 @@
 several songs and play them one after another.** Rainbow mode keeps one song. My daughter wanted to write more of them, save
 them and join them up. So here is Biblio, a mouse in glasses who looks after them.
 
+[![Watch the video: a minute and a half, with captions](docs/biblio/video.png)](https://guillaumiemartin-lgtm.github.io/felucca-rainbow-biblio/biblio/biblio.mp4)
+
+**[Watch how it works](https://guillaumiemartin-lgtm.github.io/felucca-rainbow-biblio/biblio/biblio.mp4)** (a minute and a half, with sound and English captions)
+
 ![A song kept in a book, and a train of songs playing](docs/biblio/library.png)
 
 **[Install it on an FM-1](https://guillaumiemartin-lgtm.github.io/felucca-rainbow-biblio/webapp/installer/)** (Chrome or Edge, over USB) ·
