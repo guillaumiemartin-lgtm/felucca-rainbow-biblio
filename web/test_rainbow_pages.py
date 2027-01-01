@@ -42,7 +42,7 @@ class RainbowPagesTest(unittest.TestCase):
     def add_page(self, root, route):
         page = root / route / "index.html"
         page.parent.mkdir(parents=True)
-        page.touch()
+        page.write_text('<div class="stripe"></div>', encoding="utf-8")
 
     def check_links(self, root, has_installer, has_editor):
         landing = Links(root / "index.html", self.site)
@@ -88,6 +88,21 @@ class RainbowPagesTest(unittest.TestCase):
         self.check_links(self.site / "de", False, True)
         self.assertNotIn("last version while we check the new one",
                          (self.site / "index.html").read_text(encoding="utf-8"))
+
+    def test_every_page_says_whose_work_it_is(self):
+        for root in self.roots:
+            self.add_page(root, INSTALLER)
+        main(self.site, LANGUAGES, "")
+        for root in self.roots:
+            lang = "fr" if root.name == "fr" else "en"
+            for route in ("", INSTALLER):
+                with self.subTest(page=(root / route).relative_to(self.site)):
+                    page = (root / route / "index.html").read_text(encoding="utf-8")
+                    self.assertEqual(page.count('<aside class="fork'), 1)
+                    self.assertIn("Josh Bartlett", page)
+                    self.assertIn(f'lang="{lang}" aria-label', page)
+            for name in ("saved", "train"):
+                self.assertTrue((self.site / "biblio" / f"{name}-{lang}.png").is_file())
 
 
 if __name__ == "__main__":

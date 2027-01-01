@@ -7,6 +7,7 @@ import shutil
 from collections.abc import Sequence
 from pathlib import Path
 
+from fork_note import add as add_fork_note
 from make_friends_pages import main as make_friends_pages
 from make_lang_page import ROOT, main as make_lang_page
 
@@ -25,6 +26,7 @@ def main(site: Path, languages: Sequence[str], pin: str) -> None:
 
     for root in (site, *(site / lang for lang in languages)):
         webapp = root / "webapp"
+        lang = "en" if root == site else root.name
         installer = (webapp / "installer" / "index.html").is_file()
         editor = (webapp / "editor" / "index.html").is_file()
 
@@ -33,7 +35,11 @@ def main(site: Path, languages: Sequence[str], pin: str) -> None:
         html = section(html, "INSTALLER", installer)
         html = section(html, "PIN", bool(pin) and installer)
         html = re.sub(r"<!--BROWSER-ONLY (.*?)-->", "" if installer else r"\1", html, flags=re.S)
+        html = add_fork_note(html, lang, True, "" if root == site else "../")      # (this fork: whose work it is, what it adds)
         page.write_text(html, encoding="utf-8")
+        if installer:
+            page = webapp / "installer" / "index.html"
+            page.write_text(add_fork_note(page.read_text(encoding="utf-8"), lang, False, ""), encoding="utf-8")
 
         page = webapp / "try" / "index.html"
         html = page.read_text(encoding="utf-8")

@@ -6,6 +6,10 @@ them and join them up. So here is Biblio, a mouse in glasses who looks after the
 
 ![A song kept in a book, and a train of songs playing](docs/biblio/library.png)
 
+**[Install it on an FM-1](https://guillaumiemartin-lgtm.github.io/felucca-rainbow-biblio/webapp/installer/)** (Chrome or Edge, over USB) ·
+[in French](https://guillaumiemartin-lgtm.github.io/felucca-rainbow-biblio/fr/webapp/installer/) ·
+[Try it in your browser](https://guillaumiemartin-lgtm.github.io/felucca-rainbow-biblio/webapp/try/)
+
 - **Eight songs**, each in a colored book, with the friend who plays it on the cover. They stay when the FM-1 is off.
 - **A train of songs**: press a book's key and it becomes a wagon. Up to 12 wagons play one after another.
 - **One gesture**: hold **SAVE for 2 seconds** to go to Biblio. Coming from WRITE, the song is put away on the way.
@@ -30,7 +34,8 @@ du do au do ajoute une chanson au train, et **PLAY** le lance. Les livres prenne
 </details>
 
 Thanks to Josh Bartlett (Rainbow mode) and Leo Kuroshita, Hügelton Instruments (Felucca). Same license: GPL-3.0. The change was
-written with Claude. What follows is the original README.
+written with Claude. What follows is the original README: its links go to the original
+Rainbow mode, without Biblio.
 
 ---
 
