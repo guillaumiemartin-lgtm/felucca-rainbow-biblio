@@ -1,3 +1,39 @@
+# Felucca Rainbow Biblio: eight songs for your child's FM-1
+
+**A fork of [Rainbow mode](https://github.com/joshbartlettband-web/felucca-rainbow) by Josh Bartlett that lets a child keep
+several songs and play them one after another.** Rainbow mode keeps one song. My daughter wanted to write more of them, save
+them and join them up. So here is Biblio, a mouse in glasses who looks after them.
+
+![A song kept in a book, and a train of songs playing](docs/biblio/library.png)
+
+- **Eight songs**, each in a colored book, with the friend who plays it on the cover. They stay when the FM-1 is off.
+- **A train of songs**: press a book's key and it becomes a wagon. Up to 12 wagons play one after another.
+- **One gesture**: hold **SAVE for 2 seconds** to go to Biblio. Coming from WRITE, the song is put away on the way.
+
+| At Biblio's | What it does |
+| --- | --- |
+| White keys C4 to C5 | Add that book's song to the train |
+| PLAY / HOME | Start or stop the train / take the last wagon off |
+| SAVE, a tap | Open the chosen book to change its song |
+| REC, held 2 s | Empty the chosen book |
+| SAVE, held 2 s | Back to playing |
+
+Everything else is Rainbow mode as it was. **Before you install:** the books use the place of project 4 in the full Felucca, so
+a project kept there is lost. So far this has been tested in the browser version only, not yet on a real FM-1. It is unofficial:
+you install it at your own risk.
+
+<details><summary>En français</summary>
+
+Une version de Rainbow mode qui permet à un enfant de garder huit chansons et de les enchaîner. Maintiens **SAVE 2 secondes** pour
+aller voir Biblio, la souris à lunettes : si l'enfant vient de composer, sa chanson se range dans un livre. Chaque touche blanche
+du do au do ajoute une chanson au train, et **PLAY** le lance. Les livres prennent la place du projet 4 de Felucca.
+</details>
+
+Thanks to Josh Bartlett (Rainbow mode) and Leo Kuroshita, Hügelton Instruments (Felucca). Same license: GPL-3.0. The change was
+written with Claude. What follows is the original README.
+
+---
+
 # Rainbow mode for the FM-1
 
 A music toy for little hands: this fork of [Felucca](https://github.com/hugelton/Felucca) starts the M-VAVE FM-1 as a toy for
