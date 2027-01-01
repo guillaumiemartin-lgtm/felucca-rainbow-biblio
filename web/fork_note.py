@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """The note at the top of this fork's pages: whose work Rainbow mode is, and what this version adds (Biblio).
-make_rainbow_pages.py puts it under the stripe of each landing page (with the pictures) and each installer (the words alone).
+make_rainbow_pages.py puts it under the stripe of each landing page and, shorter, of each installer.
 In the pages' own colors and shapes. French where the page is French, English on the others."""
 ORIGINAL = "https://joshbartlettband-web.github.io/felucca-rainbow/"
 FELUCCA = "https://github.com/hugelton/Felucca"
@@ -13,7 +13,7 @@ WORDS = {
         "adds": "What we add: Biblio, the song library",
         "one": "Keep 8 songs", "one_p": "Each song goes into its own colored book. They stay when the FM-1 is off.",
         "two": "Play them in a row", "two_p": "Press a book's key and it joins the train. PLAY starts it.",
-        "how": "Hold <b>SAVE</b> for 2 seconds to go to Biblio, and again to come back.",
+        "how": "Hold <b>SAVE</b> for 2 seconds to go to Biblio, and again to come back. To delete a song there, choose its book with <b>OCT-</b> or <b>OCT+</b> and hold <b>REC</b> for 2 seconds.",
         "warn": "The songs take the place of project 4 in the full Felucca. This version is unofficial and still new: please send its "
                 'bugs <a href="https://github.com/@REPO@">to us</a>, not to Josh.',
         "alt1": "A song put away in a red book", "alt2": "Four songs playing as a train",
@@ -25,7 +25,7 @@ WORDS = {
         "adds": "Ce qu'on ajoute : Biblio, la bibliothèque de chansons",
         "one": "Garder 8 chansons", "one_p": "Chaque chanson a son livre de couleur. Elles restent là quand on éteint le FM-1.",
         "two": "Les jouer à la suite", "two_p": "La touche d'un livre l'ajoute au petit train. PLAY le fait partir.",
-        "how": "Maintiens <b>SAVE</b> 2 secondes pour aller voir Biblio, et pareil pour revenir.",
+        "how": "Maintiens <b>SAVE</b> 2 secondes pour aller voir Biblio, et pareil pour revenir. Pour supprimer une chanson, choisis son livre avec <b>OCT-</b> ou <b>OCT+</b>, puis maintiens <b>REC</b> 2 secondes.",
         "warn": "Les chansons prennent la place du projet 4 du Felucca complet. Cette version est non officielle et toute neuve : "
                 'en cas de souci, écrivez-<a href="https://github.com/@REPO@">nous</a>, pas à Josh.',
         "alt1": "Une chanson rangée dans un livre rouge", "alt2": "Quatre chansons jouées en petit train",
@@ -48,36 +48,32 @@ STYLE = """<style>
   .fork .small { margin-top: 10px; font-size: .9rem; color: var(--dim); }
   .fork.slim { max-width: 640px; }
   .fork.slim h2 { font-size: 1.25rem; }
-  .fork.slim h3 { margin: 14px 0 4px; font-size: 1.05rem; }
+  .fork.slim li { padding: 8px 8px 10px; text-align: center; }
+  .fork.slim li img { max-width: 150px; margin-bottom: 6px; }
+  .fork.slim h3 { margin: 14px 0 8px; font-size: 1.05rem; }
   @media (max-width: 420px) { .fork > div { padding: 16px; } .fork ul { gap: 10px; } .fork li { padding: 8px; } }
 </style>
 """
 
 
-def note(lang, pictures, up):
-    """the note's HTML: lang, with the pictures or the words alone, up: the way to the site's root"""
+def note(lang, full, up):
+    """the note's HTML: lang, full or the installer's short one, up: the way to the site's root"""
     code = lang if lang in WORDS else "en"
     w = WORDS[code]
 
     def pic(name, alt):
         return f'<img src="{up}biblio/{name}-{code}.png" width="480" height="480" alt="{alt}">'
 
-    if not pictures:                                             # (the installer: short, so its button stays near)
-        return f"""{STYLE}<aside class="fork slim" lang="{code}" aria-label="{w['title']}"><div>
-  <h2>{w['title']}</h2>
-  <p>{w['credit']}</p>
-  <h3>{w['adds']}</h3>
-  <p>{w['how']}</p>
-  <p class="small">{w['warn']}</p>
-</div></aside>
-"""
-    return f"""{STYLE}<aside class="fork" lang="{code}" aria-label="{w['title']}"><div>
+    def text(key):                                               # (the installer: short, so its button stays near)
+        return f"<p>{w[key]}</p>" if full else ""
+
+    return f"""{STYLE}<aside class="fork{"" if full else " slim"}" lang="{code}" aria-label="{w['title']}"><div>
   <h2>{w['title']}</h2>
   <p>{w['credit']}</p>
   <h3>{w['adds']}</h3>
   <ul>
-    <li>{pic('saved', w['alt1'])}<b>{w['one']}</b><p>{w['one_p']}</p></li>
-    <li>{pic('train', w['alt2'])}<b>{w['two']}</b><p>{w['two_p']}</p></li>
+    <li>{pic('saved', w['alt1'])}<b>{w['one']}</b>{text('one_p')}</li>
+    <li>{pic('train', w['alt2'])}<b>{w['two']}</b>{text('two_p')}</li>
   </ul>
   <p>{w['how']}</p>
   <p class="small">{w['warn']}</p>
@@ -85,8 +81,8 @@ def note(lang, pictures, up):
 """
 
 
-def add(html, lang, pictures, up):
+def add(html, lang, full, up):
     mark = '<div class="stripe"></div>'
     if html.count(mark) != 1:
         raise SystemExit(f"fork_note: the page ({lang}) needs its stripe once; it has {html.count(mark)}")
-    return html.replace(mark, mark + "\n" + note(lang, pictures, up))
+    return html.replace(mark, mark + "\n" + note(lang, full, up))

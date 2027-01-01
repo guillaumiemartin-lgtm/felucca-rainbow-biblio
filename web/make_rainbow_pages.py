@@ -39,7 +39,7 @@ def main(site: Path, languages: Sequence[str], pin: str) -> None:
         page.write_text(html, encoding="utf-8")
         if installer:
             page = webapp / "installer" / "index.html"
-            page.write_text(add_fork_note(page.read_text(encoding="utf-8"), lang, False, ""), encoding="utf-8")
+            page.write_text(add_fork_note(page.read_text(encoding="utf-8"), lang, False, "../../" if root == site else "../../../"), encoding="utf-8")
 
         page = webapp / "try" / "index.html"
         html = page.read_text(encoding="utf-8")

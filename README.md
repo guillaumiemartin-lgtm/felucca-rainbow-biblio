@@ -19,12 +19,13 @@ them and join them up. So here is Biblio, a mouse in glasses who looks after the
 | White keys C4 to C5 | Add that book's song to the train |
 | PLAY / HOME | Start or stop the train / take the last wagon off |
 | SAVE, a tap | Open the chosen book to change its song |
-| REC, held 2 s | Empty the chosen book |
+| OCT- / OCT+ | Choose a book without adding it to the train |
+| REC, held 2 s | Delete the chosen book's song |
 | SAVE, held 2 s | Back to playing |
 
 Everything else is Rainbow mode as it was. **Before you install:** the books use the place of project 4 in the full Felucca, so
-a project kept there is lost. So far this has been tested in the browser version only, not yet on a real FM-1. It is unofficial:
-you install it at your own risk.
+a project kept there is lost. It works on our own FM-1.
+It is unofficial: you install it at your own risk.
 
 <details><summary>En français</summary>
 
