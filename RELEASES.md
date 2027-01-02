@@ -16,6 +16,14 @@ sure the number comes next, the name starts with the right letter and is one of 
 look-alike), and the date is in order. The workflow then puts the number and the friend on the toy (hold HOME), the
 website, the installer and the browser version, and makes a GitHub release with the FM-1 packages.
 
+## 23.2 · Whale · January 2, 2027
+
+- This release is the Biblio fork's own: a library of eight songs, and a train that plays them one after another. Hold SAVE
+  for 2 seconds to go there.
+- A new song always takes a free book. It used to go into the book that was open last, over the song in it.
+- When all eight books are taken, the band says SHELF FULL and HOLD REC. Empty a book and the song that waited takes its
+  place.
+
 ## 23.1 · Whale · December 25, 2026
 
 - OCT- and OCT+ move the keys an octave down and up again, two each way, and the friend grows and shrinks with them. The

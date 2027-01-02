@@ -16,7 +16,8 @@ them and join them up. So here is Biblio, a mouse in glasses who looks after the
 
 - **Eight songs**, each in a colored book, with the friend who plays it on the cover. They stay when the FM-1 is off.
 - **A train of songs**: press a book's key and it becomes a wagon. Up to 12 wagons play one after another.
-- **One gesture**: hold **SAVE for 2 seconds** to go to Biblio. Coming from WRITE, the song is put away on the way.
+- **One gesture**: hold **SAVE for 2 seconds** to go to Biblio. Coming from WRITE, the song is put away in a free book.
+- **No song is lost**: when all eight books are taken, the screen says so. Empty one, and the new song takes its place.
 
 | At Biblio's | What it does |
 | --- | --- |
